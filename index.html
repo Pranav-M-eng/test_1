@@ -507,8 +507,9 @@
     <script>
 async function sendToAI() {
   const text = document.getElementById("arg").value;
+  document.getElementById("output").textContent = "Analyzing...";
 
-  const res = await fetch("https://fitura-production.up.railway.app/analyze", {
+  const res = await fetch("https://YOUR-RAILWAY-URL/analyze", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text })
@@ -518,6 +519,7 @@ async function sendToAI() {
   document.getElementById("output").textContent = data.result;
 }
 </script>
+
 
    <script>
   if ('serviceWorker' in navigator) {
